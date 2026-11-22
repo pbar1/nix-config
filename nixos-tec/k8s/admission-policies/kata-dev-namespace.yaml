@@ -1,0 +1,26 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicy
+metadata:
+  name: kata-dev-namespace.static.k8s.io
+spec:
+  failurePolicy: Fail
+  matchConstraints:
+    resourceRules:
+    - apiGroups: [""]
+      apiVersions: [v1]
+      operations: [CREATE, UPDATE]
+      resources: [pods]
+  validations:
+  - expression: >-
+      !has(object.spec.runtimeClassName) ||
+      object.spec.runtimeClassName != 'kata-dev' ||
+      request.namespace == 'devvm'
+    message: The kata-dev RuntimeClass is reserved for pods in the devvm namespace.
+---
+apiVersion: admissionregistration.k8s.io/v1
+kind: ValidatingAdmissionPolicyBinding
+metadata:
+  name: kata-dev-namespace.static.k8s.io
+spec:
+  policyName: kata-dev-namespace.static.k8s.io
+  validationActions: [Deny]

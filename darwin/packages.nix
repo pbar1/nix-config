@@ -34,6 +34,7 @@
     "lulu"
     "monitorcontrol"
     "obsidian"
+    "qlmarkdown"
     "secretive"
     "sol"
     "spotify"

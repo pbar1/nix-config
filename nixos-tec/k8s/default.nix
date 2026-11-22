@@ -24,14 +24,34 @@ let
     tar --zstd -xf ${inputs.kata-kernel} --wildcards './opt/kata/share/kata-containers/vmlinux*'
     cp -L opt/kata/share/kata-containers/vmlinux.container "$out"
   '';
-  kataConfig = pkgs.runCommand "kata-clh.toml" { } ''
-    substitute ${pkgs.kata-runtime}/share/defaults/kata-containers/configuration-clh.toml "$out" \
-      --replace-fail "${pkgs.kata-runtime}/bin/cloud-hypervisor" "${pkgs.cloud-hypervisor}/bin/cloud-hypervisor" \
-      --replace-fail 'kernel = "${pkgs.kata-runtime.kata-images}/share/kata-containers/vmlinux.container"' 'kernel = "${kataKernel}"' \
-      --replace-fail 'enable_annotations = ["enable_iommu", "kernel_params", "kernel_verity_params"]' 'enable_annotations = []' \
-      --replace-fail 'disable_guest_seccomp = true' 'disable_guest_seccomp = false' \
-      --replace-fail 'reclaim_guest_freed_memory = false' 'reclaim_guest_freed_memory = true'
-  '';
+
+  kataDevKernel = pkgs.linuxManualConfig rec {
+    pname = "linux-kata-dev";
+    version = "6.18.56";
+    src = pkgs.fetchurl {
+      url = "mirror://kernel/linux/kernel/v6.x/linux-${version}.tar.xz";
+      hash = "sha256-RjO72iq5Xq8qevQEEjZFHWdZxy5pRiZVMa9LOqzvv4k=";
+    };
+    configfile = pkgs.runCommand "kata-dev-kernel.config" { nativeBuildInputs = [ pkgs.zstd ]; } ''
+      tar --zstd -xOf ${inputs.kata-kernel} --wildcards './opt/kata/share/kata-containers/config-${version}-*-debug' > "$out"
+      substituteInPlace "$out" \
+        --replace-fail '# CONFIG_NET_SCH_NETEM is not set' 'CONFIG_NET_SCH_NETEM=y' \
+        --replace-fail '# CONFIG_XDP_SOCKETS is not set' 'CONFIG_XDP_SOCKETS=y'
+    '';
+  };
+
+  makeKataConfig =
+    name: kernel:
+    pkgs.runCommand name { } ''
+      substitute ${pkgs.kata-runtime}/share/defaults/kata-containers/configuration-clh.toml "$out" \
+        --replace-fail "${pkgs.kata-runtime}/bin/cloud-hypervisor" "${pkgs.cloud-hypervisor}/bin/cloud-hypervisor" \
+        --replace-fail 'kernel = "${pkgs.kata-runtime.kata-images}/share/kata-containers/vmlinux.container"' 'kernel = "${kernel}"' \
+        --replace-fail 'enable_annotations = ["enable_iommu", "kernel_params", "kernel_verity_params"]' 'enable_annotations = []' \
+        --replace-fail 'disable_guest_seccomp = true' 'disable_guest_seccomp = false' \
+        --replace-fail 'reclaim_guest_freed_memory = false' 'reclaim_guest_freed_memory = true'
+    '';
+  kataConfig = makeKataConfig "kata-clh.toml" kataKernel;
+  kataDevConfig = makeKataConfig "kata-dev-clh.toml" "${kataDevKernel.dev}/vmlinux";
 in
 
 {
@@ -70,6 +90,14 @@ in
     overhead.podFixed.cpu = "25m";
     overhead.podFixed.memory = "256Mi";
   };
+  services.k3s.manifests.kata-dev-runtimeclass.content = {
+    apiVersion = "node.k8s.io/v1";
+    kind = "RuntimeClass";
+    metadata.name = "kata-dev";
+    handler = "kata-dev";
+    overhead.podFixed.cpu = "25m";
+    overhead.podFixed.memory = "256Mi";
+  };
   services.k3s.containerdConfigTemplate = ''
     {{ template "base" . }}
 
@@ -88,9 +116,19 @@ in
 
     [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.kata.options]
       ConfigPath = "${kataConfig}"
+
+    [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.kata-dev]
+      runtime_type = "io.containerd.kata.v2"
+      privileged_without_host_devices = true
+      pod_annotations = []
+      container_annotations = []
+
+    [plugins."io.containerd.grpc.v1.cri".containerd.runtimes.kata-dev.options]
+      ConfigPath = "${kataDevConfig}"
   '';
   systemd.services.k3s.restartTriggers = [
     kataConfig
+    kataDevConfig
     admissionConfig
     admissionPolicies
   ];
