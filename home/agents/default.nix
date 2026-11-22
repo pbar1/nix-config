@@ -22,20 +22,6 @@ in
   programs.mcp.enable = true;
   programs.mcp.servers.grep.url = "https://mcp.grep.app";
 
-  # OpenCode
-  programs.opencode.enable = true;
-  programs.opencode.enableMcpIntegration = true;
-  programs.opencode.settings.permission = {
-    edit."/nix/store/**" = "deny";
-    external_directory."/nix/store/**" = "allow";
-  };
-  programs.opencode.tui.theme = "system";
-  programs.opencode.tui.keybinds.input_submit = "ctrl+return";
-  programs.opencode.tui.keybinds.input_newline = "return,shift+return,alt+return,ctrl+j";
-  home.sessionVariables.OPENCODE_ENABLE_EXA = "true";
-  home.sessionVariables.OPENCODE_EXPERIMENTAL_LSP_TOOL = "true";
-  xdg.configFile."opencode/AGENTS.md".source = agentsFile;
-
   # Claude
   programs.claude-code.enable = true;
   home.file.".claude/CLAUDE.md".source = agentsFile;

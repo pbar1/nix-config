@@ -12,7 +12,6 @@
   homebrew.brews = [
     "cormacrelf/tap/dark-notify"
     "kanata"
-    "opencode"
     "openssl"
     "pkg-config"
   ];
