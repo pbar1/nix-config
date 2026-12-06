@@ -8,7 +8,7 @@ inputs: [
       }).overrideAttrs (old: {
         src = inputs.gvisor;
         version = "20261026.0";
-        vendorHash = "sha256-Hk9wHVoaRmYXsKZNa7hy+Alstf6iUCP8zccZO4MKfjc=";
+        vendorHash = "sha256-TOKSscirbx+/17LYfDdNfoDS8E6aTLMbNAD0lMlqkn8=";
         # The newer generated source supersedes nixpkgs' go.mod patch.
         patches = [ ];
         subPackages = old.subPackages ++ [

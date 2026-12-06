@@ -10,6 +10,9 @@ in
   services.openssh.settings.AllowUsers = [ "nixos" ];
   services.openssh.settings.PermitRootLogin = "no";
   services.openssh.settings.PasswordAuthentication = false;
+  services.openssh.settings.KbdInteractiveAuthentication = false;
+  services.openssh.settings.AuthenticationMethods = "publickey";
+  services.openssh.settings.RequiredRSASize = 4096;
   services.openssh.settings.KexAlgorithms = [
     "mlkem768x25519-sha256"
     "sntrup761x25519-sha512"
@@ -26,7 +29,6 @@ in
   ];
   services.openssh.extraConfig = ''
     HostKeyAlgorithms ssh-ed25519
-    PubkeyAcceptedAlgorithms +ssh-mldsa44-ed25519
   '';
 
   users.users."nixos".openssh.authorizedKeys.keys = [
