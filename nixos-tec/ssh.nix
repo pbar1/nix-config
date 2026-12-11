@@ -23,16 +23,7 @@ in
   ];
 
   users.users."nixos".openssh.authorizedKeys.keys = [
-    "verify-required ${sshKeys.yubikey}"
     sshKeys.bobbery
     sshKeys.personal
   ];
-
-  # TODO: Delete this when pam_rssh supports options like `verify-required`
-  security.pam.rssh.settings.auth_key_file = "/etc/ssh/sudo_authorized_keys";
-  environment.etc."ssh/sudo_authorized_keys".text = ''
-    ${sshKeys.yubikey}
-    ${sshKeys.bobbery}
-    ${sshKeys.personal}
-  '';
 }
