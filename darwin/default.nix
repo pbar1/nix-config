@@ -6,7 +6,6 @@
 }:
 
 let
-  sshKeys = import ../data/ssh-keys.nix;
   user = config.system.primaryUser;
   kanataConfig = ../keyboard/kanata.kbd;
 in
@@ -85,12 +84,7 @@ in
   security.pam.services.sudo_local.reattach = true;
 
   # User configuration
-  users.users."${user}" = {
-    home = "/Users/${user}";
-    openssh.authorizedKeys.keys = [
-      sshKeys.opPersonal
-    ];
-  };
+  users.users."${user}".home = "/Users/${user}";
 
   launchd.daemons = {
     # Keyboard remapper. Must have Karabiner driver running, but NOT Karabiner

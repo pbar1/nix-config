@@ -4,7 +4,7 @@ let
 
   userName = "Pierce Bartine";
   userEmail = "26949935+pbar1@users.noreply.github.com";
-  signingKey = (import ../data/ssh-keys.nix).opGit;
+  signingKey = (import ../data/ssh-keys.nix).git;
 
   credentialHelper = if isDarwin then "osxkeychain" else "libsecret";
   sshSignProgram = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign";

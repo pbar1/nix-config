@@ -1,7 +1,7 @@
 let
   userName = "Pierce Bartine";
   userEmail = "piercebartine@gmail.com";
-  signingKey = (import ../data/ssh-keys.nix).opGit;
+  signingKey = (import ../data/ssh-keys.nix).git;
 in
 {
   programs.git.enable = true;
