@@ -1,7 +1,9 @@
 {
   yubikey = "sk-ssh-ed25519@openssh.com AAAAGnNrLXNzaC1lZDI1NTE5QG9wZW5zc2guY29tAAAAIHxrK0/YVAOMW+IKh7TPw8URtahQEEhcmu2q64i+ckzOAAAABHNzaDo= yubikey";
 
-  bobbery = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLkffON6Kk0FS/6PkC7VINKFiQuJuxiHKwFXRBFBgUjMCvKJ+cAv1rutMSLYdqtaSOhMdfaQDv23oeSzAoPZF8Y= bobbery@secretive";
+  bobberyInsecure = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBLkffON6Kk0FS/6PkC7VINKFiQuJuxiHKwFXRBFBgUjMCvKJ+cAv1rutMSLYdqtaSOhMdfaQDv23oeSzAoPZF8Y= bobbery-insecure@secretive";
+
+  bobbery = "ecdsa-sha2-nistp384 AAAAE2VjZHNhLXNoYTItbmlzdHAzODQAAAAIbmlzdHAzODQAAABhBPyg3T82bXro2rFXMcpb7N1yAIHQ1oKMcQK/7asQstWTEHUBrhMXMQw2+vQtTpzgwQh0jJjOuk43pbGfVQoLzwmIOPPGOnlor+Htp0inVTOb2b/PCcvQQ8BcpbE8wIYr8Q== bobbery@secretive";
 
   goombella = "ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBMaNwRzHuSDEwQXezB9qmmqEujhc+tx923ovtmb6boMlwcAG53z17ofNJshZlnEo3NbEbVmbLMOKglY0TNPDyhA= goombella@termius";
 
@@ -9,5 +11,5 @@
 
   opPersonal = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGvmdvrrgYY3Q+Wp/SyQm2a2OWL82S2Z+e+FoJ/vmS/D personal@1password";
 
-  opGit = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDim41ofReCgbmijkayBsFg5TlO9qqV8b6Y8Xcwnr49m git@1password";
+  opGit = "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAACAQCxvfLin/Ya/8tdQECJITBki/KSEpoNqyuU6UctnF6Zyk6z9XSOFTRvSrBD4jqJgcXBH4HwYuN+drUe10mV/Sxm9RF09wM8an5oqhi+Lp57I3iCJ6QPxy0MMuir+Q7ZqxzgLpKvjdm/shgsDYUzkflu3s6oehBA1WjTmbLJWS+tlg5nEZ4omWa7w+SoYYIyf9l97eAA/u+W5twA21Sz5gBY+cKnUa44FVf0+lc6MUkm9aJ9U84deRetQmScPP7FCU5d63hl4ptBCT8rrQ+to2vNRDcxx3cTGpDk8/pLohbyk2tq0834cXrgCbBCuICQvZ3fQAKW7X+0FksZM8gCVpHHOCnNYYj0gkV+kNfHsOU+G7DH+RSpuubRrDD3av6IwsFQwo7Y20Ge4OnOKTxQgqsEmrNbhCC90vICvYEkXxBMcmACMx0RfpbpT95DYskXGTv1EO/0B0ZKpThtH0Ambi91RC4TA/jqnMIo+2jyrkW0is+gcNnjS8Jt2bMfpCndGzo9k3D7KyvJqBJRFgK1WJCSLoi+fP7rfYIQiDJyP8UmesQDK6fBnLqHcpqvseBLMovU9QU770X6T9ogYPzztSiaQjM0XeNwR9gqG9psqBrtS9we2PP5rGqHmO8GN84lZl69iZe933OKdxZjnj2+qvWnxYmaKRxcKP12hu5/nImnpQ==";
 }
