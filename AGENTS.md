@@ -52,3 +52,4 @@ We MUST write clean code. We do not write AI slop here:
   runs to see it. If you do not do this, you will see errors.
 - You do NOT make Git commits yourself to this repo.
 - You are BANNED from making Taskfile targets unless explicitly told otherwise.
+- You are BANNED from using `legacyPackages` and must use `import` instead.
