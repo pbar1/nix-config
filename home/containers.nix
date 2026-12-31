@@ -65,6 +65,7 @@ in
   };
 
   services.podman.enable = true;
+  services.podman.package = pkgs.stable.podman;
   services.podman.useDefaultMachine = false;
   services.podman.machines."podman-machine-default".cpus = 4;
   services.podman.machines."podman-machine-default".memory = 4096;

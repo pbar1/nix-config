@@ -2,6 +2,8 @@ inputs: [
   inputs.nix-vscode-extensions.overlays.default
 
   (final: prev: {
+    stable = import inputs.nixpkgsStable { inherit (prev.stdenv.hostPlatform) system; };
+
     gvisor =
       (prev.gvisor.override {
         buildGoModule = final.buildGo127Module;

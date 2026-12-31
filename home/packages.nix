@@ -33,7 +33,7 @@
     # Networking
     dig
     nmap
-    eternal-terminal
+    stable.eternal-terminal
 
     # Database
     duckdb

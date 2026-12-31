@@ -4,6 +4,7 @@
   inputs = {
     systems.url = "github:nix-systems/default";
     nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
+    nixpkgsStable.url = "github:NixOS/nixpkgs/nixpkgs-26.11";
     darwin.url = "github:nix-darwin/nix-darwin";
     gvisor = {
       # Merge release-20261026.0-138-g80666354a (automated), matching nixpkgs' pinning convention.
